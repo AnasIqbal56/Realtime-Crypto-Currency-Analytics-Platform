@@ -1,0 +1,363 @@
+2026-03-01 00:26:44 | INFO     | __main__:<module>:73 — Logging initialized — file: logs\etl.log
+2026-03-01 00:26:44 | INFO     | __main__:start_pipeline:180 — Starting Real-Time Crypto ETL Pipeline...
+2026-03-01 00:26:44 | INFO     | __main__:start_pipeline:183 — Bootstrapping database schema...
+2026-03-01 00:26:44 | INFO     | database:setup_database:227 — Bootstrapping database...
+2026-03-01 00:26:46 | INFO     | database:init_pool:48 — Connection pool initialized successfully.
+2026-03-01 00:26:46 | INFO     | database:test_connection:212 — Connected: PostgreSQL 17.6 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit
+2026-03-01 00:26:47 | INFO     | database:create_schema:131 — Table 'coins' ready.
+2026-03-01 00:26:48 | INFO     | database:create_schema:134 — Table 'crypto_market' ready (FK → coins, CASCADE).
+2026-03-01 00:26:50 | INFO     | database:create_schema:138 — 7 indexes ready.
+2026-03-01 00:26:50 | INFO     | database:create_schema:141 — Schema committed.
+2026-03-01 00:26:51 | INFO     | database:create_triggers:190 — Trigger 'trg_coins_updated_at' ready.
+2026-03-01 00:26:51 | SUCCESS  | database:setup_database:232 — Database bootstrap complete.
+2026-03-01 00:26:51 | INFO     | __main__:start_pipeline:187 — Running initial ETL cycle immediately...
+2026-03-01 00:26:51 | INFO     | __main__:run_etl:101 — =======================================================
+2026-03-01 00:26:51 | INFO     | __main__:run_etl:102 — ETL RUN #1 — 2026-02-28 19:26:51 UTC
+2026-03-01 00:26:51 | INFO     | __main__:run_etl:103 — =======================================================
+2026-03-01 00:26:51 | INFO     | __main__:run_etl:107 — Stage 1/3: EXTRACT — fetching from CoinGecko...
+2026-03-01 00:26:51 | INFO     | extract:fetch_crypto_data:137 — Fetching CoinGecko API — attempt 1/3
+2026-03-01 00:26:52 | INFO     | extract:_validate_response:109 — Validated 20 coin records from API.
+2026-03-01 00:26:52 | DEBUG    | extract:_save_raw_json:66 — Raw JSON saved → logs\raw\raw_20260228_192652.json
+2026-03-01 00:26:52 | SUCCESS  | extract:fetch_crypto_data:188 — Successfully fetched 20 coins from CoinGecko on attempt 1.
+2026-03-01 00:26:52 | INFO     | __main__:run_etl:109 — Extract complete — 20 records fetched.
+2026-03-01 00:26:52 | INFO     | __main__:run_etl:112 — Stage 2/3: TRANSFORM — cleaning & engineering features...
+2026-03-01 00:26:52 | INFO     | transform:transform:80 — Transforming 20 raw records...
+2026-03-01 00:26:52 | INFO     | transform:transform:145 — Transform complete — 20/20 records valid.
+  Price range  : $0.09 — $65,699.00
+  Volatility   : min=264552.07, max=30,551,089,552.81
+  Top gainer   : Hyperliquid (+8.55%)
+  Top loser    : Bitcoin Cash (-3.90%)
+2026-03-01 00:26:52 | SUCCESS  | transform:transform:174 — Output ready — 20 coin records, 20 market snapshots.
+2026-03-01 00:26:52 | INFO     | __main__:run_etl:114 — Transform complete — 20 coins, 20 market records.
+2026-03-01 00:26:52 | INFO     | __main__:run_etl:120 — Stage 3/3: LOAD — writing to Supabase PostgreSQL...
+2026-03-01 00:27:02 | INFO     | load:load:133 — UPSERT coins: 20 rows (inserted or updated on conflict).
+2026-03-01 00:27:11 | INFO     | load:load:142 — INSERT crypto_market: 20 new snapshots.
+2026-03-01 00:27:12 | SUCCESS  | load:load:150 — Load complete in 19.713s — 20 coins upserted, 20 market rows inserted.
+2026-03-01 00:27:12 | SUCCESS  | __main__:run_etl:128 — ETL RUN #1 COMPLETE ✓ | duration=20.96s | coins=20 | snapshots=20 | success_rate=1/1
+2026-03-01 00:27:12 | INFO     | __main__:start_pipeline:206 — Scheduler started — ETL will run every 5 minutes.
+2026-03-01 00:27:12 | INFO     | __main__:start_pipeline:207 — Press Ctrl+C to stop the pipeline.
+
+2026-03-01 00:32:12 | INFO     | __main__:run_etl:101 — =======================================================
+2026-03-01 00:32:12 | INFO     | __main__:run_etl:102 — ETL RUN #2 — 2026-02-28 19:32:12 UTC
+2026-03-01 00:32:12 | INFO     | __main__:run_etl:103 — =======================================================
+2026-03-01 00:32:12 | INFO     | __main__:run_etl:107 — Stage 1/3: EXTRACT — fetching from CoinGecko...
+2026-03-01 00:32:12 | INFO     | extract:fetch_crypto_data:137 — Fetching CoinGecko API — attempt 1/3
+2026-03-01 00:32:14 | INFO     | extract:_validate_response:109 — Validated 20 coin records from API.
+2026-03-01 00:32:14 | DEBUG    | extract:_save_raw_json:66 — Raw JSON saved → logs\raw\raw_20260228_193214.json
+2026-03-01 00:32:14 | SUCCESS  | extract:fetch_crypto_data:188 — Successfully fetched 20 coins from CoinGecko on attempt 1.
+2026-03-01 00:32:14 | INFO     | __main__:run_etl:109 — Extract complete — 20 records fetched.
+2026-03-01 00:32:14 | INFO     | __main__:run_etl:112 — Stage 2/3: TRANSFORM — cleaning & engineering features...
+2026-03-01 00:32:14 | INFO     | transform:transform:80 — Transforming 20 raw records...
+2026-03-01 00:32:14 | INFO     | transform:transform:145 — Transform complete — 20/20 records valid.
+  Price range  : $0.09 — $65,716.00
+  Volatility   : min=258198.61, max=21,929,297,707.07
+  Top gainer   : Hyperliquid (+7.97%)
+  Top loser    : Bitcoin Cash (-3.93%)
+2026-03-01 00:32:14 | SUCCESS  | transform:transform:174 — Output ready — 20 coin records, 20 market snapshots.
+2026-03-01 00:32:14 | INFO     | __main__:run_etl:114 — Transform complete — 20 coins, 20 market records.
+2026-03-01 00:32:14 | INFO     | __main__:run_etl:120 — Stage 3/3: LOAD — writing to Supabase PostgreSQL...
+2026-03-01 00:32:14 | ERROR    | __main__:run_etl:141 — ETL RUN #2 FAILED ✗ | duration=1.92s | error: connection already closed | failures=1/2
+2026-03-01 00:32:14 | ERROR    | __main__:run_etl:147 — Full traceback:
+Traceback (most recent call last):
+
+  File "C:\Users\dell\Desktop\Realtime Crypto Currency Analytics Platform\load.py", line 131, in load
+    cur.executemany(UPSERT_COINS_SQL, coins_tuples)
+    │   │           │                 └ [('bitcoin', 'btc', 'Bitcoin', 1), ('ethereum', 'eth', 'Ethereum', 2), ('tether', 'usdt', 'Tether', 3), ('binancecoin', 'bnb'...
+    │   │           └ '\nINSERT INTO coins (coin_id, symbol, name, market_cap_rank)\nVALUES (%s, %s, %s, %s)\nON CONFLICT (coin_id)\nDO UPDATE SET\...
+    │   └ <method 'executemany' of 'psycopg2.extensions.cursor' objects>
+    └ <cursor object at 0x00000202BA6BE180; closed: -1>
+
+psycopg2.OperationalError: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "C:\Users\dell\Desktop\Realtime Crypto Currency Analytics Platform\load.py", line 159, in load
+    conn.rollback()
+    │    └ <method 'rollback' of 'psycopg2.extensions.connection' objects>
+    └ <connection object at 0x00000202BA661030; dsn: 'user=postgres.snxxnuzgtrbnxtzutnte password=xxx dbname=postgres host=aws-1-ap...
+
+psycopg2.InterfaceError: connection already closed
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "C:\Python314\Lib\threading.py", line 1043, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x00000202A4C9FED0>
+    └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+  File "C:\Python314\Lib\threading.py", line 1081, in _bootstrap_inner
+    self._context.run(self.run)
+    │    │        │   │    └ <function Thread.run at 0x00000202A4C9FB60>
+    │    │        │   └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+    │    │        └ <method 'run' of '_contextvars.Context' objects>
+    │    └ <_contextvars.Context object at 0x00000202B5E6DC80>
+    └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+  File "C:\Python314\Lib\threading.py", line 1023, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {}
+    │    │        │    │        └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+    │    │        │    └ (<weakref at 0x00000202BA6CC860; to 'concurrent.futures.thread.ThreadPoolExecutor' at 0x00000202BA60DA90>, <concurrent.future...
+    │    │        └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+    │    └ <function _worker at 0x00000202BAA20E00>
+    └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 119, in _worker
+    work_item.run(ctx)
+    │         │   └ <concurrent.futures.thread.WorkerContext object at 0x00000202BA60CEC0>
+    │         └ <function _WorkItem.run at 0x00000202BAA212D0>
+    └ <concurrent.futures.thread._WorkItem object at 0x00000202BA60CD70>
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+             │   │   │    └ (<function run_job at 0x00000202A7697110>, (<Job (id=crypto_etl name=Crypto Market ETL)>, 'default', [datetime.datetime(2026,...
+             │   │   └ <concurrent.futures.thread._WorkItem object at 0x00000202BA60CD70>
+             │   └ <function WorkerContext.run at 0x00000202BAA21170>
+             └ <concurrent.futures.thread.WorkerContext object at 0x00000202BA60CEC0>
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+           │   │       └ {}
+           │   └ (<Job (id=crypto_etl name=Crypto Market ETL)>, 'default', [datetime.datetime(2026, 2, 28, 19, 32, 12, 263017, tzinfo=datetime...
+           └ <function run_job at 0x00000202A7697110>
+  File "C:\Users\dell\AppData\Roaming\Python\Python314\site-packages\apscheduler\executors\base.py", line 131, in run_job
+    retval = job.func(*job.args, **job.kwargs)
+             │   │     │   │       │   └ <member 'kwargs' of 'Job' objects>
+             │   │     │   │       └ <Job (id=crypto_etl name=Crypto Market ETL)>
+             │   │     │   └ <member 'args' of 'Job' objects>
+             │   │     └ <Job (id=crypto_etl name=Crypto Market ETL)>
+             │   └ <member 'func' of 'Job' objects>
+             └ <Job (id=crypto_etl name=Crypto Market ETL)>
+
+> File "C:\Users\dell\Desktop\Realtime Crypto Currency Analytics Platform\etl_pipeline.py", line 121, in run_etl
+    result = load(coins_data, market_data)
+             │    │           └ [{'coin_id': 'bitcoin', 'current_price': 65716.0, 'market_cap': 1314296924088, 'total_volume': 41612360210, 'price_change_24h...
+             │    └ [{'coin_id': 'bitcoin', 'symbol': 'btc', 'name': 'Bitcoin', 'market_cap_rank': 1}, {'coin_id': 'ethereum', 'symbol': 'eth', '...
+             └ <function load at 0x00000202BA696770>
+
+  File "C:\Users\dell\Desktop\Realtime Crypto Currency Analytics Platform\load.py", line 166, in load
+    conn.autocommit = True   # restore default
+    │    └ <attribute 'autocommit' of 'psycopg2.extensions.connection' objects>
+    └ <connection object at 0x00000202BA661030; dsn: 'user=postgres.snxxnuzgtrbnxtzutnte password=xxx dbname=postgres host=aws-1-ap...
+
+psycopg2.InterfaceError: connection already closed
+2026-03-01 00:32:14 | DEBUG    | __main__:_on_job_executed:162 — Scheduler: job 'crypto_etl' completed (scheduled at 2026-02-28 19:32:12).
+2026-03-01 00:37:12 | INFO     | __main__:run_etl:101 — =======================================================
+2026-03-01 00:37:12 | INFO     | __main__:run_etl:102 — ETL RUN #3 — 2026-02-28 19:37:12 UTC
+2026-03-01 00:37:12 | INFO     | __main__:run_etl:103 — =======================================================
+2026-03-01 00:37:12 | INFO     | __main__:run_etl:107 — Stage 1/3: EXTRACT — fetching from CoinGecko...
+2026-03-01 00:37:12 | INFO     | extract:fetch_crypto_data:137 — Fetching CoinGecko API — attempt 1/3
+2026-03-01 00:37:13 | INFO     | extract:_validate_response:109 — Validated 20 coin records from API.
+2026-03-01 00:37:13 | DEBUG    | extract:_save_raw_json:66 — Raw JSON saved → logs\raw\raw_20260228_193713.json
+2026-03-01 00:37:13 | SUCCESS  | extract:fetch_crypto_data:188 — Successfully fetched 20 coins from CoinGecko on attempt 1.
+2026-03-01 00:37:13 | INFO     | __main__:run_etl:109 — Extract complete — 20 records fetched.
+2026-03-01 00:37:13 | INFO     | __main__:run_etl:112 — Stage 2/3: TRANSFORM — cleaning & engineering features...
+2026-03-01 00:37:13 | INFO     | transform:transform:80 — Transforming 20 raw records...
+2026-03-01 00:37:13 | INFO     | transform:transform:145 — Transform complete — 20/20 records valid.
+  Price range  : $0.09 — $66,098.00
+  Volatility   : min=260752.33, max=47,628,689,285.42
+  Top gainer   : Hyperliquid (+8.38%)
+  Top loser    : Bitcoin Cash (-3.83%)
+2026-03-01 00:37:13 | SUCCESS  | transform:transform:174 — Output ready — 20 coin records, 20 market snapshots.
+2026-03-01 00:37:13 | INFO     | __main__:run_etl:114 — Transform complete — 20 coins, 20 market records.
+2026-03-01 00:37:13 | INFO     | __main__:run_etl:120 — Stage 3/3: LOAD — writing to Supabase PostgreSQL...
+2026-03-01 00:37:18 | INFO     | load:load:133 — UPSERT coins: 20 rows (inserted or updated on conflict).
+2026-03-01 00:37:21 | INFO     | load:load:142 — INSERT crypto_market: 20 new snapshots.
+2026-03-01 00:37:22 | SUCCESS  | load:load:150 — Load complete in 8.997s — 20 coins upserted, 20 market rows inserted.
+2026-03-01 00:37:22 | SUCCESS  | __main__:run_etl:128 — ETL RUN #3 COMPLETE ✓ | duration=9.85s | coins=20 | snapshots=20 | success_rate=2/3
+2026-03-01 00:37:22 | DEBUG    | __main__:_on_job_executed:162 — Scheduler: job 'crypto_etl' completed (scheduled at 2026-02-28 19:37:12).
+2026-03-01 00:42:12 | INFO     | __main__:run_etl:101 — =======================================================
+2026-03-01 00:42:12 | INFO     | __main__:run_etl:102 — ETL RUN #4 — 2026-02-28 19:42:12 UTC
+2026-03-01 00:42:12 | INFO     | __main__:run_etl:103 — =======================================================
+2026-03-01 00:42:12 | INFO     | __main__:run_etl:107 — Stage 1/3: EXTRACT — fetching from CoinGecko...
+2026-03-01 00:42:12 | INFO     | extract:fetch_crypto_data:137 — Fetching CoinGecko API — attempt 1/3
+2026-03-01 00:42:13 | INFO     | extract:_validate_response:109 — Validated 20 coin records from API.
+2026-03-01 00:42:13 | DEBUG    | extract:_save_raw_json:66 — Raw JSON saved → logs\raw\raw_20260228_194213.json
+2026-03-01 00:42:13 | SUCCESS  | extract:fetch_crypto_data:188 — Successfully fetched 20 coins from CoinGecko on attempt 1.
+2026-03-01 00:42:13 | INFO     | __main__:run_etl:109 — Extract complete — 20 records fetched.
+2026-03-01 00:42:13 | INFO     | __main__:run_etl:112 — Stage 2/3: TRANSFORM — cleaning & engineering features...
+2026-03-01 00:42:13 | INFO     | transform:transform:80 — Transforming 20 raw records...
+2026-03-01 00:42:13 | INFO     | transform:transform:145 — Transform complete — 20/20 records valid.
+  Price range  : $0.09 — $66,347.00
+  Volatility   : min=394661.84, max=63,238,606,065.44
+  Top gainer   : Hyperliquid (+9.34%)
+  Top loser    : Bitcoin Cash (-3.59%)
+2026-03-01 00:42:13 | SUCCESS  | transform:transform:174 — Output ready — 20 coin records, 20 market snapshots.
+2026-03-01 00:42:13 | INFO     | __main__:run_etl:114 — Transform complete — 20 coins, 20 market records.
+2026-03-01 00:42:13 | INFO     | __main__:run_etl:120 — Stage 3/3: LOAD — writing to Supabase PostgreSQL...
+2026-03-01 00:42:16 | INFO     | load:load:133 — UPSERT coins: 20 rows (inserted or updated on conflict).
+2026-03-01 00:42:20 | INFO     | load:load:142 — INSERT crypto_market: 20 new snapshots.
+2026-03-01 00:42:20 | SUCCESS  | load:load:150 — Load complete in 7.893s — 20 coins upserted, 20 market rows inserted.
+2026-03-01 00:42:20 | SUCCESS  | __main__:run_etl:128 — ETL RUN #4 COMPLETE ✓ | duration=8.7s | coins=20 | snapshots=20 | success_rate=3/4
+2026-03-01 00:42:20 | DEBUG    | __main__:_on_job_executed:162 — Scheduler: job 'crypto_etl' completed (scheduled at 2026-02-28 19:42:12).
+2026-03-01 00:47:12 | INFO     | __main__:run_etl:101 — =======================================================
+2026-03-01 00:47:12 | INFO     | __main__:run_etl:102 — ETL RUN #5 — 2026-02-28 19:47:12 UTC
+2026-03-01 00:47:12 | INFO     | __main__:run_etl:103 — =======================================================
+2026-03-01 00:47:12 | INFO     | __main__:run_etl:107 — Stage 1/3: EXTRACT — fetching from CoinGecko...
+2026-03-01 00:47:12 | INFO     | extract:fetch_crypto_data:137 — Fetching CoinGecko API — attempt 1/3
+2026-03-01 00:47:13 | INFO     | extract:_validate_response:109 — Validated 20 coin records from API.
+2026-03-01 00:47:13 | DEBUG    | extract:_save_raw_json:66 — Raw JSON saved → logs\raw\raw_20260228_194713.json
+2026-03-01 00:47:13 | SUCCESS  | extract:fetch_crypto_data:188 — Successfully fetched 20 coins from CoinGecko on attempt 1.
+2026-03-01 00:47:13 | INFO     | __main__:run_etl:109 — Extract complete — 20 records fetched.
+2026-03-01 00:47:13 | INFO     | __main__:run_etl:112 — Stage 2/3: TRANSFORM — cleaning & engineering features...
+2026-03-01 00:47:13 | INFO     | transform:transform:80 — Transforming 20 raw records...
+2026-03-01 00:47:13 | INFO     | transform:transform:145 — Transform complete — 20/20 records valid.
+  Price range  : $0.09 — $66,407.00
+  Volatility   : min=375874.42, max=68,696,913,610.91
+  Top gainer   : Hyperliquid (+9.09%)
+  Top loser    : Bitcoin Cash (-3.28%)
+2026-03-01 00:47:13 | SUCCESS  | transform:transform:174 — Output ready — 20 coin records, 20 market snapshots.
+2026-03-01 00:47:13 | INFO     | __main__:run_etl:114 — Transform complete — 20 coins, 20 market records.
+2026-03-01 00:47:13 | INFO     | __main__:run_etl:120 — Stage 3/3: LOAD — writing to Supabase PostgreSQL...
+2026-03-01 00:47:16 | INFO     | load:load:133 — UPSERT coins: 20 rows (inserted or updated on conflict).
+2026-03-01 00:47:19 | INFO     | load:load:142 — INSERT crypto_market: 20 new snapshots.
+2026-03-01 00:47:19 | SUCCESS  | load:load:150 — Load complete in 6.54s — 20 coins upserted, 20 market rows inserted.
+2026-03-01 00:47:19 | SUCCESS  | __main__:run_etl:128 — ETL RUN #5 COMPLETE ✓ | duration=7.36s | coins=20 | snapshots=20 | success_rate=4/5
+2026-03-01 00:47:19 | DEBUG    | __main__:_on_job_executed:162 — Scheduler: job 'crypto_etl' completed (scheduled at 2026-02-28 19:47:12).
+2026-03-01 00:52:12 | INFO     | __main__:run_etl:101 — =======================================================
+2026-03-01 00:52:12 | INFO     | __main__:run_etl:102 — ETL RUN #6 — 2026-02-28 19:52:12 UTC
+2026-03-01 00:52:12 | INFO     | __main__:run_etl:103 — =======================================================
+2026-03-01 00:52:12 | INFO     | __main__:run_etl:107 — Stage 1/3: EXTRACT — fetching from CoinGecko...
+2026-03-01 00:52:12 | INFO     | extract:fetch_crypto_data:137 — Fetching CoinGecko API — attempt 1/3
+2026-03-01 00:52:15 | INFO     | extract:_validate_response:109 — Validated 20 coin records from API.
+2026-03-01 00:52:15 | DEBUG    | extract:_save_raw_json:66 — Raw JSON saved → logs\raw\raw_20260228_195215.json
+2026-03-01 00:52:15 | SUCCESS  | extract:fetch_crypto_data:188 — Successfully fetched 20 coins from CoinGecko on attempt 1.
+2026-03-01 00:52:15 | INFO     | __main__:run_etl:109 — Extract complete — 20 records fetched.
+2026-03-01 00:52:15 | INFO     | __main__:run_etl:112 — Stage 2/3: TRANSFORM — cleaning & engineering features...
+2026-03-01 00:52:15 | INFO     | transform:transform:80 — Transforming 20 raw records...
+2026-03-01 00:52:15 | INFO     | transform:transform:145 — Transform complete — 20/20 records valid.
+  Price range  : $0.09 — $66,413.00
+  Volatility   : min=517979.81, max=73,603,618,306.84
+  Top gainer   : Hyperliquid (+9.17%)
+  Top loser    : Bitcoin Cash (-3.11%)
+2026-03-01 00:52:15 | SUCCESS  | transform:transform:174 — Output ready — 20 coin records, 20 market snapshots.
+2026-03-01 00:52:15 | INFO     | __main__:run_etl:114 — Transform complete — 20 coins, 20 market records.
+2026-03-01 00:52:15 | INFO     | __main__:run_etl:120 — Stage 3/3: LOAD — writing to Supabase PostgreSQL...
+2026-03-01 00:52:30 | INFO     | load:load:133 — UPSERT coins: 20 rows (inserted or updated on conflict).
+2026-03-01 00:52:46 | INFO     | load:load:142 — INSERT crypto_market: 20 new snapshots.
+2026-03-01 00:52:47 | SUCCESS  | load:load:150 — Load complete in 31.181s — 20 coins upserted, 20 market rows inserted.
+2026-03-01 00:52:47 | SUCCESS  | __main__:run_etl:128 — ETL RUN #6 COMPLETE ✓ | duration=34.81s | coins=20 | snapshots=20 | success_rate=5/6
+2026-03-01 00:52:47 | DEBUG    | __main__:_on_job_executed:162 — Scheduler: job 'crypto_etl' completed (scheduled at 2026-02-28 19:52:12).
+2026-03-01 00:57:12 | INFO     | __main__:run_etl:101 — =======================================================
+2026-03-01 00:57:12 | INFO     | __main__:run_etl:102 — ETL RUN #7 — 2026-02-28 19:57:12 UTC
+2026-03-01 00:57:12 | INFO     | __main__:run_etl:103 — =======================================================
+2026-03-01 00:57:12 | INFO     | __main__:run_etl:107 — Stage 1/3: EXTRACT — fetching from CoinGecko...
+2026-03-01 00:57:12 | INFO     | extract:fetch_crypto_data:137 — Fetching CoinGecko API — attempt 1/3
+2026-03-01 00:57:13 | INFO     | extract:_validate_response:109 — Validated 20 coin records from API.
+2026-03-01 00:57:13 | DEBUG    | extract:_save_raw_json:66 — Raw JSON saved → logs\raw\raw_20260228_195713.json
+2026-03-01 00:57:13 | SUCCESS  | extract:fetch_crypto_data:188 — Successfully fetched 20 coins from CoinGecko on attempt 1.
+2026-03-01 00:57:13 | INFO     | __main__:run_etl:109 — Extract complete — 20 records fetched.
+2026-03-01 00:57:13 | INFO     | __main__:run_etl:112 — Stage 2/3: TRANSFORM — cleaning & engineering features...
+2026-03-01 00:57:13 | INFO     | transform:transform:80 — Transforming 20 raw records...
+2026-03-01 00:57:13 | INFO     | transform:transform:145 — Transform complete — 20/20 records valid.
+  Price range  : $0.09 — $66,518.00
+  Volatility   : min=391450.09, max=73,171,401,153.62
+  Top gainer   : Hyperliquid (+9.27%)
+  Top loser    : Bitcoin Cash (-2.81%)
+2026-03-01 00:57:13 | SUCCESS  | transform:transform:174 — Output ready — 20 coin records, 20 market snapshots.
+2026-03-01 00:57:13 | INFO     | __main__:run_etl:114 — Transform complete — 20 coins, 20 market records.
+2026-03-01 00:57:13 | INFO     | __main__:run_etl:120 — Stage 3/3: LOAD — writing to Supabase PostgreSQL...
+2026-03-01 00:57:13 | ERROR    | __main__:run_etl:141 — ETL RUN #7 FAILED ✗ | duration=1.37s | error: connection already closed | failures=2/7
+2026-03-01 00:57:13 | ERROR    | __main__:run_etl:147 — Full traceback:
+Traceback (most recent call last):
+
+  File "C:\Users\dell\Desktop\Realtime Crypto Currency Analytics Platform\load.py", line 131, in load
+    cur.executemany(UPSERT_COINS_SQL, coins_tuples)
+    │   │           │                 └ [('bitcoin', 'btc', 'Bitcoin', 1), ('ethereum', 'eth', 'Ethereum', 2), ('tether', 'usdt', 'Tether', 3), ('binancecoin', 'bnb'...
+    │   │           └ '\nINSERT INTO coins (coin_id, symbol, name, market_cap_rank)\nVALUES (%s, %s, %s, %s)\nON CONFLICT (coin_id)\nDO UPDATE SET\...
+    │   └ <method 'executemany' of 'psycopg2.extensions.cursor' objects>
+    └ <cursor object at 0x00000202BA613920; closed: -1>
+
+psycopg2.OperationalError: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "C:\Users\dell\Desktop\Realtime Crypto Currency Analytics Platform\load.py", line 159, in load
+    conn.rollback()
+    │    └ <method 'rollback' of 'psycopg2.extensions.connection' objects>
+    └ <connection object at 0x00000202BA6618B0; dsn: 'user=postgres.snxxnuzgtrbnxtzutnte password=xxx dbname=postgres host=aws-1-ap...
+
+psycopg2.InterfaceError: connection already closed
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "C:\Python314\Lib\threading.py", line 1043, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x00000202A4C9FED0>
+    └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+  File "C:\Python314\Lib\threading.py", line 1081, in _bootstrap_inner
+    self._context.run(self.run)
+    │    │        │   │    └ <function Thread.run at 0x00000202A4C9FB60>
+    │    │        │   └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+    │    │        └ <method 'run' of '_contextvars.Context' objects>
+    │    └ <_contextvars.Context object at 0x00000202B5E6DC80>
+    └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+  File "C:\Python314\Lib\threading.py", line 1023, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {}
+    │    │        │    │        └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+    │    │        │    └ (<weakref at 0x00000202BA6CC860; to 'concurrent.futures.thread.ThreadPoolExecutor' at 0x00000202BA60DA90>, <concurrent.future...
+    │    │        └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+    │    └ <function _worker at 0x00000202BAA20E00>
+    └ <Thread(ThreadPoolExecutor-0_0, started 16500)>
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 119, in _worker
+    work_item.run(ctx)
+    │         │   └ <concurrent.futures.thread.WorkerContext object at 0x00000202BA60CEC0>
+    │         └ <function _WorkItem.run at 0x00000202BAA212D0>
+    └ <concurrent.futures.thread._WorkItem object at 0x00000202BA6B8830>
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+             │   │   │    └ (<function run_job at 0x00000202A7697110>, (<Job (id=crypto_etl name=Crypto Market ETL)>, 'default', [datetime.datetime(2026,...
+             │   │   └ <concurrent.futures.thread._WorkItem object at 0x00000202BA6B8830>
+             │   └ <function WorkerContext.run at 0x00000202BAA21170>
+             └ <concurrent.futures.thread.WorkerContext object at 0x00000202BA60CEC0>
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+           │   │       └ {}
+           │   └ (<Job (id=crypto_etl name=Crypto Market ETL)>, 'default', [datetime.datetime(2026, 2, 28, 19, 57, 12, 263017, tzinfo=datetime...
+           └ <function run_job at 0x00000202A7697110>
+  File "C:\Users\dell\AppData\Roaming\Python\Python314\site-packages\apscheduler\executors\base.py", line 131, in run_job
+    retval = job.func(*job.args, **job.kwargs)
+             │   │     │   │       │   └ <member 'kwargs' of 'Job' objects>
+             │   │     │   │       └ <Job (id=crypto_etl name=Crypto Market ETL)>
+             │   │     │   └ <member 'args' of 'Job' objects>
+             │   │     └ <Job (id=crypto_etl name=Crypto Market ETL)>
+             │   └ <member 'func' of 'Job' objects>
+             └ <Job (id=crypto_etl name=Crypto Market ETL)>
+
+> File "C:\Users\dell\Desktop\Realtime Crypto Currency Analytics Platform\etl_pipeline.py", line 121, in run_etl
+    result = load(coins_data, market_data)
+             │    │           └ [{'coin_id': 'bitcoin', 'current_price': 66518.0, 'market_cap': 1330856358902, 'total_volume': 42785789305, 'price_change_24h...
+             │    └ [{'coin_id': 'bitcoin', 'symbol': 'btc', 'name': 'Bitcoin', 'market_cap_rank': 1}, {'coin_id': 'ethereum', 'symbol': 'eth', '...
+             └ <function load at 0x00000202BA696770>
+
+  File "C:\Users\dell\Desktop\Realtime Crypto Currency Analytics Platform\load.py", line 166, in load
+    conn.autocommit = True   # restore default
+    │    └ <attribute 'autocommit' of 'psycopg2.extensions.connection' objects>
+    └ <connection object at 0x00000202BA6618B0; dsn: 'user=postgres.snxxnuzgtrbnxtzutnte password=xxx dbname=postgres host=aws-1-ap...
+
+psycopg2.InterfaceError: connection already closed
+2026-03-01 00:57:13 | DEBUG    | __main__:_on_job_executed:162 — Scheduler: job 'crypto_etl' completed (scheduled at 2026-02-28 19:57:12).
